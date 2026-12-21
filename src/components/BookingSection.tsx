@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Check, ChevronDown, Copy, MessageCircle } from "lucide-react";
+import { ArrowRight, ChevronDown, Copy, MessageCircle } from "lucide-react";
 import {
   buildWhatsAppUrl,
   CLINIC_INFO,
@@ -120,7 +120,7 @@ export function BookingSection({
 
     return [
       "Smile Architect — Appointment Request",
-      `Patient Name: ${patientName.trim() || "(Name pending)"}`,
+      `Patient Name: ${patientName.trim() || "(Not provided yet)"}`,
       `Phone: ${phoneText}`,
       `Treatment: ${selectedTreatment}`,
       `Preferred Specialist: ${doctorLabel}`,
@@ -141,9 +141,6 @@ export function BookingSection({
   );
 
   const handleCopy = async () => {
-    if (!patientName.trim()) {
-      setNameError(true);
-    }
     try {
       if (navigator.clipboard && window.isSecureContext) {
         await navigator.clipboard.writeText(requestSummary);
@@ -510,13 +507,13 @@ export function BookingSection({
                   <button
                     type="button"
                     onClick={handleCopy}
+                    aria-live="polite"
                     className="inline-flex min-h-[52px] cursor-pointer items-center justify-center gap-2 border border-[#102828] bg-white px-5 text-[13.5px] font-medium text-[#102828] transition-colors hover:bg-[#EFEAE0]/65 sm:flex-[0.9]"
                   >
                     {copied ? (
-                      <>
-                        <Check className="h-4 w-4 text-[#166534]" />
-                        <span>Copied</span>
-                      </>
+                      <span className="font-medium text-[#166534]">
+                        Copied ✓
+                      </span>
                     ) : (
                       <>
                         <Copy className="h-4 w-4" />
@@ -537,17 +534,16 @@ export function BookingSection({
           {/* Real Embedded Google Map & Clinic Info (5 cols) */}
           <FadeIn delay={0.08} className="lg:col-span-5">
             <aside className="overflow-hidden border border-[#E2DDD2] bg-[#F7F5F0]">
-              <div className="h-[260px] w-full border-b border-[#E2DDD2] bg-[#ECE7DC]">
+              <div className="h-[240px] w-full border-b border-[#E2DDD2] bg-[#ECE7DC] sm:h-[260px]">
                 <iframe
                   title="Smile Architect Orthodontic Center & Dental Clinic location map"
                   src={CLINIC_INFO.mapsEmbedUrl}
                   width="100%"
-                  height="260"
                   style={{ border: 0 }}
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"
                   allowFullScreen
-                  className="h-[260px] w-full"
+                  className="h-[240px] w-full sm:h-[260px]"
                 />
               </div>
 

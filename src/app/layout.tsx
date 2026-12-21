@@ -25,12 +25,21 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-  title:
-    "Smile Architect Orthodontic Center & Dental Clinic | Patil Colony, Nashik",
+  metadataBase: new URL("https://smile-architect-nashik.vercel.app"),
+  title: {
+    default:
+      "Smile Architect Orthodontic Center & Dental Clinic — Nashik",
+    template: "%s | Smile Architect Nashik",
+  },
   description:
-    "Orthodontic center and family dental practice near Vidya Vikas Circle, Nashik since 2011. Led by Dr. Digvijay Patil (MDS, Manipal) and Dr. Shweta Patil (BDS, MUHS). 4.9★ Google Rating (474+ reviews).",
+    "Orthodontic center and family dental practice near Vidya Vikas Circle, Patil Colony, Nashik since 2011. Led by Dr. Digvijay Patil (MDS, Manipal) and Dr. Shweta Patil (BDS, MUHS). 4.9★ Google Rating (474+ verified reviews).",
+  applicationName: "Smile Architect Nashik",
+  alternates: {
+    canonical: "/",
+  },
   keywords: [
     "Smile Architect Nashik",
+    "Smile Architect Orthodontic Center & Dental Clinic",
     "Orthodontist in Nashik",
     "Dr Digvijay Patil",
     "Dr Shweta Patil",
@@ -40,11 +49,19 @@ export const metadata: Metadata = {
     "Root Canal Treatment Nashik",
   ],
   openGraph: {
-    title: "Smile Architect Orthodontic Center & Dental Clinic, Nashik",
+    title: "Smile Architect Orthodontic Center & Dental Clinic — Nashik",
     description:
-      "Orthodontics and family dental care near Vidya Vikas Circle, Nashik since 2011. 4.9★ Google Rating (474+ reviews) · ThreeBestRated Top 3 Orthodontists.",
+      "Dr. Digvijay Patil (MDS, Manipal) & Dr. Shweta Patil · Precision orthodontics & gentle family dental care near Vidya Vikas Circle, Nashik. 4.9★ (474+ Google Reviews) · Est. 2011.",
+    url: "/",
+    siteName: "Smile Architect Orthodontic Center & Dental Clinic",
     type: "website",
     locale: "en_IN",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Smile Architect Orthodontic Center & Dental Clinic — Nashik",
+    description:
+      "Dr. Digvijay Patil (MDS, Manipal) & Dr. Shweta Patil · 4.9★ (474+ Google Reviews) · Est. 2011 · Patil Colony, Nashik.",
   },
 };
 

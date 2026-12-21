@@ -56,7 +56,7 @@ export function ClinicPageClient() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="flex min-h-screen flex-col bg-[#F7F5F0]">
+      <div className="flex min-h-screen flex-col overflow-x-clip bg-[#F7F5F0]">
         <PreviewRibbon />
         <Navbar onBookClick={() => scrollToSection("booking")} />
 
